@@ -5,13 +5,17 @@
     scroll-behavior: smooth;
   }
   body {
-    background-color: #F6F4F0;
-    color: #16181B;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F3EFE8;
+    color: #171614;
+    font-family: 'Manrope', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   .font-display {
     font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-mono-tech {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
   }
 }
 
@@ -21,4 +25,39 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Textura sutil mineral sobre superfícies de pedra */
+.stone-grain {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(0, 0, 0, 0.14) 0%, transparent 50%),
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+}
+
+@keyframes marquee-slow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-slow 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
